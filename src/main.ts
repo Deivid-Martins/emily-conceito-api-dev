@@ -6,6 +6,10 @@ import type { Env } from './config/env.schema.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors({
+    origin: '*',
+    methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  });
   const config = app.get<ConfigService<Env, true>>(ConfigService);
   if (config.get('SWAGGER_ENABLED', { infer: true })) {
     setupSwagger(app);
